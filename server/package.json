@@ -1,0 +1,24 @@
+{
+  "name": "server",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch mock/demo.js",
+    "demo": "node mock/demo.js",
+    "test": "node --test --test-timeout=30000 --test-force-exit test/*.test.js",
+    "eval": "node eval/run.js",
+    "eval:live": "node eval/live.js",
+    "sandbox:key": "node scripts/create-key.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "express": "^5.1.0",
+    "mongoose": "^8.18.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.2.0"
+  }
+}
