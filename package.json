@@ -1,0 +1,20 @@
+{
+  "name": "dellivery-ndr-rescue",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "demo": "npm run build && npm run demo -w server",
+    "dev": "concurrently -n server,client -c green,yellow \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "test": "npm test -w server",
+    "eval": "npm run eval -w server --",
+    "eval:live": "npm run eval:live -w server --",
+    "sandbox:key": "npm run sandbox:key -w server",
+    "format": "prettier --write server client"
+  },
+  "devDependencies": { "concurrently": "^9.0.0", "prettier": "^3.6.0" }
+}
