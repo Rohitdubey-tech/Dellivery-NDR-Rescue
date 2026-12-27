@@ -4,6 +4,8 @@
 
 When a courier cannot deliver a parcel, the agent messages the customer in English, Hindi, Hinglish or Tamil. It finds out what went wrong, fixes it, and saves the result in Dellivery's transport system. A person can step in at any time.
 
+**Live app:** https://dellivery-ndr-rescue-hiq1.onrender.com (the ops console asks for a password; the first visit can be slow if the server was asleep)
+
 ![The ops console next to the customer's phone. The customer picks a day and time, confirms, and the booking is saved.](docs/images/demo.gif)
 
 *The desk's view, with the customer's phone beside it. All screenshots use sample data and a local mock of the transport system.*
