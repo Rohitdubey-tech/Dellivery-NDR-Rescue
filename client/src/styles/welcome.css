@@ -1,0 +1,129 @@
+:root {
+  color-scheme: light;
+  --bg: light-dark(#eef2f0, #0e1513);
+  --card: light-dark(#fff, #16201d);
+  --line: light-dark(#d9e1dd, #2b3833);
+  --ink: light-dark(#14211c, #e8efec);
+  --soft: light-dark(#53645d, #9fb1a9);
+  --act: light-dark(#0b6b4f, #4cc79b);
+  --on-act: light-dark(#fff, #06231a);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    18px/1.55 Anek,
+    system-ui,
+    sans-serif;
+}
+.welcome {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px clamp(18px, 4vw, 40px) 64px;
+}
+.welcome header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.welcome main {
+  display: grid;
+  gap: 48px;
+  margin-top: clamp(36px, 7vw, 72px);
+}
+.welcome h1,
+.welcome h2,
+.welcome p,
+.welcome figure {
+  margin: 0;
+}
+.welcome h1 {
+  font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.welcome h2 {
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+}
+.welcome section > p,
+.welcome ol {
+  max-width: 62ch;
+}
+.intro > p {
+  margin-top: 18px;
+}
+.welcome a {
+  color: var(--act);
+  text-underline-offset: 3px;
+}
+.welcome a:focus-visible {
+  outline: 3px solid var(--act);
+  outline-offset: 3px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.actions a {
+  padding: 12px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+.actions a:hover {
+  transform: translateY(-2px);
+}
+.actions .main {
+  border-color: var(--act);
+  background: var(--act);
+  color: var(--on-act);
+}
+.welcome .login,
+.welcome figcaption {
+  color: var(--soft);
+  font-size: 1rem;
+}
+.welcome figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.welcome figcaption {
+  margin-top: 10px;
+}
+.welcome ol,
+.welcome ul {
+  margin: 0;
+  padding-left: 1.3em;
+}
+.welcome li + li {
+  margin-top: 8px;
+}
+.welcome section > p + ul {
+  margin-top: 10px;
+}
+.welcome code {
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .actions a {
+    transition: none;
+  }
+}

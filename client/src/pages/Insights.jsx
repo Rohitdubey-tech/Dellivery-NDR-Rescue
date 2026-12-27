@@ -145,7 +145,7 @@ export default function Insights() {
             <ul className="feed">
               {data.activity.map((a) => (
                 <li key={a.id}>
-                  <button onClick={() => navigate("/", { state: { open: a.conv_id } })}>
+                  <button onClick={() => navigate("/inbox", { state: { open: a.conv_id } })}>
                     <span>
                       {a.name}, {a.brand}:{" "}
                       {[(EVENT[a.type] ?? a.type).toLowerCase(), describe(a.detail)]

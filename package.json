@@ -3,8 +3,13 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
-  "workspaces": ["server", "client"],
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "server",
+    "client"
+  ],
   "scripts": {
     "demo": "npm run build && npm run demo -w server",
     "dev": "concurrently -n server,client -c green,yellow \"npm run dev -w server\" \"npm run dev -w client\"",
@@ -16,5 +21,8 @@
     "sandbox:key": "npm run sandbox:key -w server",
     "format": "prettier --write server client"
   },
-  "devDependencies": { "concurrently": "^9.0.0", "prettier": "^3.6.0" }
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "prettier": "^3.6.0"
+  }
 }

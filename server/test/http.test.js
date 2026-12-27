@@ -114,3 +114,14 @@ test("insights add up, and brand settings are checked and saved", async () => {
     { brand: "Plum", tone: "formal", allowed_actions: ["reattempt"], languages: ["en"] },
   );
 });
+test("the welcome page is public, every console page is locked", async () => {
+  config.opsPassword = "pw";
+  try {
+    // 503 means the React app is not built, which is fine here: the page was still not locked.
+    assert.ok([200, 503].includes((await fetch(`${base}/`)).status));
+    for (const path of ["/inbox", "/insights", "/brands"])
+      assert.equal((await fetch(base + path)).status, 401, path);
+  } finally {
+    config.opsPassword = "";
+  }
+});

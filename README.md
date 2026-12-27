@@ -4,13 +4,13 @@
 
 When a courier cannot deliver a parcel, the agent messages the customer in English, Hindi, Hinglish or Tamil. It finds out what went wrong, fixes it, and saves the result in Dellivery's transport system. A person can step in at any time.
 
-**Live app:** https://dellivery-ndr-rescue-hiq1.onrender.com (the ops console asks for a password; the first visit can be slow if the server was asleep)
+**Live app:** https://dellivery-ndr-rescue-hiq1.onrender.com (sign-in details are under [Test logins](#test-logins))
 
 ![The ops console next to the customer's phone. The customer picks a day and time, confirms, and the booking is saved.](docs/images/demo.gif)
 
 *The desk's view, with the customer's phone beside it. All screenshots use sample data and a local mock of the transport system.*
 
-**Contents:** [The problem](#the-problem) · [What it does](#what-it-does) · [Screenshots](#screenshots) · [Try it](#try-it-in-2-minutes) · [How it works](#how-it-works) · [Safety](#safety) · [Test results](#test-results) · [For reviewers](#for-reviewers) · [Setup and API](#setup) · [Known limits](#known-limits)
+**Contents:** [The problem](#the-problem) · [What it does](#what-it-does) · [Screenshots](#screenshots) · [Try it](#try-it-in-2-minutes) · [How it works](#how-it-works) · [Safety](#safety) · [Test results](#test-results) · [For reviewers](#for-reviewers) · [Feature status](#feature-status) · [Setup and API](#setup) · [AI usage log](#ai-usage-log) · [Known limits](#known-limits)
 
 ## The problem
 
@@ -93,7 +93,7 @@ npm install
 npm run demo
 ```
 
-Open http://localhost:3000, then:
+Open http://localhost:3000/inbox, then:
 
 1. Select a shipment marked **Waiting**.
 2. Select **Customer's phone** on the right.
@@ -176,7 +176,7 @@ MongoDB adds a second lock: a unique index refuses a second live booking for the
 
 | Check | Result |
 |---|---|
-| Automated tests | 252 of 252 pass |
+| Automated tests | 253 of 253 pass |
 | The 300 sample conversations, on a mock TMS with 10% errors and 30% lost responses | 300 of 300 pass ([report](docs/eval-report.md)) |
 | Conversations on the real TMS sandbox | 8 of 8 pass |
 | 40 bookings at once, with 60% of responses lost and 20% errors | Each booked exactly once |
@@ -196,13 +196,45 @@ Claude is connected to read those unclear messages, but it has not been tested w
 
 ## For reviewers
 
+The system diagram, data model and trade-offs are in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+### Test logins
+
+| Where | User name | Password |
+|---|---|---|
+| [Ops console](https://dellivery-ndr-rescue-hiq1.onrender.com/inbox) | `judge` (any name works) | `ADD_JUDGE_PASSWORD_HERE` |
+| Customer chat | None | Open a shipment in the console, then **Customer's phone** |
+| Test hooks | None | Send your own `tms_api_key` in the request |
+
+The first visit can take a minute if the free server was asleep.
+
+### Feature status
+
+| Feature | Status | Notes |
+|---|---|---|
+| M1 Discovery note | Done | |
+| M2 TMS integration | Done | Tested on the real sandbox |
+| M3 Conversation agent | Done | The live app runs on rules only, because no Claude key is set |
+| M4 Write-back and timeline | Done | Tested on the real sandbox |
+| M5 Ops console | Done | |
+| M6 Safety | Done | |
+| G1 Eval and cost per rescue | Done | The channel price is an assumption |
+| G2 Settings per brand | Done | |
+| Bonus: pincode check | Done | Tested on the real sandbox |
+| Bonus: Hindi and Tamil script | Done | Tested on the real sandbox |
+| Bonus: voice call | Partly tested | Tapping answers works. Speaking has not been tested |
+| Claude for unclear messages | Built, not tested | It has never run with a real key |
+| Real WhatsApp | Not built | A web chat stands in for it |
+
+### Where to find each requirement
+
 | Requirement | Code | How to check it |
 |---|---|---|
 | M1 Discovery note | [docs/discovery.md](docs/discovery.md) | 2 pages |
 | M2 TMS integration | [client.js](server/src/tms/client.js), [writeback.js](server/src/writeback.js) | [tms.test.js](server/test/tms.test.js) |
 | M3 Conversation agent | [src/agent/](server/src/agent/) | [hidden.test.js](server/test/hidden.test.js), [phrasings.test.js](server/test/phrasings.test.js), `npm run eval` |
 | M4 Write-back and timeline | [writeback.js](server/src/writeback.js) | Open a chat, then **Details** |
-| M5 Ops console | [Inbox.jsx](client/src/pages/Inbox.jsx) | The home page |
+| M5 Ops console | [Inbox.jsx](client/src/pages/Inbox.jsx) | Open `/inbox` |
 | M6 Safety | [pii.js](server/src/agent/pii.js), [replies.js](server/src/agent/replies.js) | [safety.test.js](server/test/safety.test.js) |
 | G1 Eval and cost per rescue | [eval/run.js](server/eval/run.js) | [eval-report.md](docs/eval-report.md), and **Cost per rescue** in the console |
 | G2 Settings per brand | [brands.json](server/config/brands.json) | **Brands** in the console |
@@ -291,7 +323,7 @@ docker compose up --build
 
 ```
 client/                 React app (Vite)
-  src/pages/            Console, Inbox, Insights, Brands
+  src/pages/            Welcome, Console, Inbox, Insights, Brands
   src/components/       list, conversation, side panel, dialogs
   src/chat/             customer chat, delivery tracker, voice call
 server/                 Express API
@@ -311,6 +343,23 @@ docs/                   discovery note, code tour, walkthrough notes, eval repor
 
 **Built with:** React 19, Vite, Express 5, MongoDB with Mongoose, Node.js and the Claude API. All JavaScript.
 
+## AI usage log
+
+This project was built with heavy use of AI. Rohit set the goals, made the decisions and tested the app. Claude Code wrote the code, tests and documents from those instructions.
+
+| Work | Tool | What the AI did | What Rohit did |
+|---|---|---|---|
+| Building the app | Claude Code | Wrote the server, agent, TMS client and first console | Supplied the brief and pilot pack, and approved the sandbox key |
+| Design | Claude Code | Redesigned the console and chat, and added insights | Asked for a better look and more features, and tried the chat |
+| Move to MERN | Claude Code | Converted TypeScript and SQLite to JavaScript, React, Express and MongoDB | Chose the stack |
+| Tests | Claude Code | Wrote the automated tests and test conversations, and fixed the misses | Asked for the work to be checked against the marking scheme |
+| Documents | Claude Code | Wrote this README, the architecture page and the notes in `docs/` | Asked for them |
+| Deployment | Claude Code, ChatGPT | Gave setup steps and checked the live app | Set up Atlas and Render, and deployed |
+
+**AI inside the product:** Claude can label messages the rules cannot read. It is off in the live app, and it never writes to customers.
+
+**About the commit dates:** the app was built with AI on 27 December 2026. The commit history was split into steps afterwards, so the earlier commit dates do not show when the work was done.
+
 ## Known limits
 
 - The customer channel is a web chat, not live WhatsApp.
@@ -321,6 +370,7 @@ docs/                   discovery note, code tour, walkthrough notes, eval repor
 
 ## More
 
+- [Architecture](ARCHITECTURE.md): diagrams, data model and trade-offs
 - [Discovery note](docs/discovery.md): users, metrics, scope and risks
 - [Code tour](docs/code-tour.md): what to read first, and what happens when a customer writes
 - [Walkthrough notes](docs/walkthrough.md): trade-offs and what to measure in week 1

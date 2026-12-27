@@ -62,7 +62,7 @@ function Shell() {
           <Icon name="parcel" />
           <span>NDR desk</span>
         </div>
-        <NavLink to="/" end title="Inbox">
+        <NavLink to="/inbox" title="Inbox">
           <Icon name="inbox" />
           <span>Inbox</span>
           {waiting > 0 && <b aria-label={`${waiting} need the desk`}>{waiting}</b>}
@@ -87,7 +87,7 @@ function Shell() {
       </nav>
       <main>
         <Routes>
-          <Route path="/" element={<Inbox summary={summary} />} />
+          <Route path="/inbox" element={<Inbox summary={summary} />} />
           <Route path="/insights" element={<Insights />} />
           <Route path="/brands" element={<Brands />} />
         </Routes>

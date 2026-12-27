@@ -22,6 +22,6 @@ const { startScheduler } = await import("../src/scheduler.js");
 
 await startMemoryDb();
 createApp().listen(config.port, () => {
-  console.log(`Console: http://localhost:${config.port}`);
+  console.log(`Console: http://localhost:${config.port}/inbox`);
   startScheduler();
 });

@@ -42,14 +42,14 @@ export function createApp() {
     throw new HttpError(404, "Not found");
   });
 
-  // React app. Customers open /chat/... freely. Every other page is the console.
+  // React app. The welcome page and customer chats are public. Every other page is the console.
   app.use(express.static(CLIENT, { index: false }));
   const page = (req, res) => {
     if (!existsSync(join(CLIENT, "index.html"))) throw new HttpError(503, 'Run "npm run build" first');
     res.set("Cache-Control", "no-cache").sendFile(join(CLIENT, "index.html"));
   };
-  app.get("/chat/:token", page);
-  app.get(["/", "/insights", "/brands"], requireOps, page);
+  app.get(["/", "/chat/:token"], page);
+  app.get(["/inbox", "/insights", "/brands"], requireOps, page);
   app.use(() => {
     throw new HttpError(404, "Not found");
   });
