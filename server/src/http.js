@@ -38,6 +38,10 @@ export function requireOps(req, res, next) {
   res.status(401).send("Sign in to open the console");
 }
 
+const streams = new Set();
+/** Ends every live-update connection. Browsers reconnect by themselves. */
+export const endLiveUpdates = () => streams.forEach((res) => res.end());
+
 /** Keeps a connection open and tells the browser when a conversation changes (server-sent events). */
 export function liveUpdates(req, res, wants) {
   res.set({ "Content-Type": "text/event-stream", "X-Accel-Buffering": "no" });
@@ -46,8 +50,10 @@ export function liveUpdates(req, res, wants) {
   const onChange = (id) => wants(id) && res.write(`data: ${JSON.stringify({ id })}\n\n`);
   const heartbeat = setInterval(() => res.write(": beat\n\n"), 20_000);
   bus.on("change", onChange);
+  streams.add(res);
   req.on("close", () => {
     bus.off("change", onChange);
+    streams.delete(res);
     clearInterval(heartbeat);
   });
 }

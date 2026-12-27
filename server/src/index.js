@@ -2,6 +2,7 @@ import { log } from "./agent/pii.js";
 import { createApp } from "./app.js";
 import { config } from "./config.js";
 import { closeDb, connectDb } from "./db.js";
+import { endLiveUpdates } from "./http.js";
 import { startScheduler } from "./scheduler.js";
 
 if (!config.mongoUri) {
@@ -16,8 +17,10 @@ const server = createApp().listen(config.port, () => {
   startScheduler();
 });
 
-process.on("SIGTERM", () => {
-  server.close();
-  server.closeAllConnections();
-  closeDb().finally(() => process.exit(0));
+// On a new deploy, chats in progress get their answer first. Hosts usually force a stop after 30 seconds.
+process.once("SIGTERM", () => {
+  const stop = () => closeDb().finally(() => process.exit(0));
+  server.close(stop);
+  endLiveUpdates();
+  setTimeout(stop, 25_000);
 });
