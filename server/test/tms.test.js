@@ -166,3 +166,22 @@ test("the database itself refuses a second live re-attempt", async () => {
   await Write.updateOne({ _id: "a" }, { status: "rejected", active: false });
   await Write.create(row("b")); // allowed once the first one was refused by the TMS
 });
+
+test("a full rate limit makes the pincode check wait, not hand the chat to the desk", async () => {
+  const saved = [config.tmsDeadlineMs, config.evalDeadlineMs];
+  const { open, tms } = await world();
+  const s = await open({ reason_code: "ADDRESS_ISSUE" });
+  config.tmsDeadlineMs = 100;
+  config.evalDeadlineMs = 3000;
+  try {
+    tms.limiter.pause(400);
+    await s.say("Flat 302, Shanti Apartments, near SBI ATM, 400021");
+    assert.notEqual((await s.conv()).status, "needs_ops");
+    await s.say("yes");
+    const done = s.writes();
+    assert.equal(done.length, 1);
+    assert.match(JSON.stringify(done), /400021/);
+  } finally {
+    [config.tmsDeadlineMs, config.evalDeadlineMs] = saved;
+  }
+});

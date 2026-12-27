@@ -176,7 +176,7 @@ MongoDB adds a second lock: a unique index refuses a second live booking for the
 
 | Check | Result |
 |---|---|
-| Automated tests | 251 of 251 pass |
+| Automated tests | 252 of 252 pass |
 | The 300 sample conversations, on a mock TMS with 10% errors and 30% lost responses | 300 of 300 pass ([report](docs/eval-report.md)) |
 | Conversations on the real TMS sandbox | 8 of 8 pass |
 | 40 bookings at once, with 60% of responses lost and 20% errors | Each booked exactly once |

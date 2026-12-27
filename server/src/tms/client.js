@@ -183,12 +183,12 @@ export class TmsClient {
     this.snaps.set(awb, { at: Date.now(), v });
     return v;
   }
-  async pincode(pin) {
+  async pincode(pin, deadlineMs = config.tmsDeadlineMs) {
     const hit = this.pins.get(pin);
     if (hit && Date.now() - hit.at < 3_600_000) return hit.v;
     let v;
     try {
-      const r0 = await this.request("GET", `/v1/pincodes/${pin}`);
+      const r0 = await this.request("GET", `/v1/pincodes/${pin}`, { deadlineMs });
       const r = r0.data ?? r0;
       v = { serviceable: Boolean(r.serviceable ?? r.is_serviceable ?? false), city: r.city ?? undefined };
     } catch (e) {
