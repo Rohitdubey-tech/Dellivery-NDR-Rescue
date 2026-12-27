@@ -1,0 +1,4 @@
+*.woff2 binary
+*.png binary
+*.gif binary
+docs/** linguist-documentation
