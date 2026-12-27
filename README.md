@@ -202,7 +202,7 @@ The system diagram, data model and trade-offs are in [ARCHITECTURE.md](ARCHITECT
 
 | Where | User name | Password |
 |---|---|---|
-| [Ops console](https://dellivery-ndr-rescue-hiq1.onrender.com/inbox) | `judge` (any name works) | `ADD_JUDGE_PASSWORD_HERE` |
+| [Ops console](https://dellivery-ndr-rescue-hiq1.onrender.com/inbox) | `judge` (any name works) | Dubey123@|
 | Customer chat | None | Open a shipment in the console, then **Customer's phone** |
 | Test hooks | None | Send your own `tms_api_key` in the request |
 
